@@ -139,6 +139,17 @@
                 <action android:name="android.telephony.ims.ImsService"/>
             </intent-filter>
         </service>
+        <!-- GBA_ME bootstrapping for XCAP; select via Telephony config_gba_package -->
+        <service
+            android:name=".gba.ImsGbaService"
+            android:exported="true"
+            android:singleUser="true"
+            android:permission="android.permission.BIND_GBA_SERVICE"
+            android:process="com.android.imsstack">
+            <intent-filter>
+                <action android:name="android.telephony.gba.GbaService"/>
+            </intent-filter>
+        </service>
         <!-- Receiver -->
         <receiver
             android:name=".enabler.aos.CarrierSignalReceiver"

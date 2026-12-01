@@ -59,8 +59,20 @@ callback-mode tracking. Keep emergency MMTEL disabled until the product's comple
 emergency/fallback path has been validated. Native Android 17 builds leave this
 option unset.
 
-Select `com.android.imsstack` in Telephony's `config_ims_mmtel_package`. Include the
-paired media policy directory in BoardConfig:
+Select `com.android.imsstack` in Telephony's `config_ims_mmtel_package` and, for
+XCAP (Ut) supplementary services on carriers that require GBA, in
+`config_gba_package`:
+
+```xml
+<string name="config_ims_mmtel_package" translatable="false">com.android.imsstack</string>
+<string name="config_gba_package" translatable="false">com.android.imsstack</string>
+```
+
+ImsStack implements GBA_ME with USIM AKA. The BSF is
+`bsf.mnc<MNC>.mcc<MCC>.pub.3gppnetwork.org` (3GPP TS 23.003). Without `config_gba_package`, Ut requests that the NAF
+challenges for GBA fail and fall back to CS, if the carrier allows it.
+
+Include the paired media policy directory in BoardConfig:
 
 ```make
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += packages/modules/ImsMedia/sepolicy/system_ext/private
